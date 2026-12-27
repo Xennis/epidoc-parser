@@ -344,6 +344,19 @@ class TestLoad(unittest.TestCase):
 
 
 class TestLoads(unittest.TestCase):
+    def test_missing_metadata_is_not_shared(self):
+        filename = os.path.join(TESTDATA_DIR, "full", "apd", "apd59t.xml")
+        with open(filename) as f:
+            xml = f.read()
+
+        first = loads(xml)
+        second = loads(xml)
+        first.origin_dates.append({"when": "0301"})
+        first.languages["el"] = "Greek"
+
+        self.assertEqual(second.origin_dates, [])
+        self.assertEqual(second.languages, {})
+
     def test_one(self):
         filename = os.path.join(TESTDATA_DIR, "full", "hgv", "74005.xml")
         want = EpiDoc.create(
