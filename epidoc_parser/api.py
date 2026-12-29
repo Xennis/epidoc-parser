@@ -1,4 +1,5 @@
 import warnings
+from dataclasses import dataclass, field
 from typing import Optional, Self, TextIO, Union
 
 from bs4 import BeautifulSoup, Tag, XMLParsedAsHTMLWarning
@@ -8,34 +9,24 @@ from .header import _History, _ProfileDesc
 from .normalize import _normalize, _normalized_get_text, _must_find_sub_tag
 
 
+@dataclass
 class EpiDoc:
 
     title: Optional[str] = None
-    idno: dict[str, str]
+    idno: dict[str, str] = field(default_factory=dict)
     authority: Optional[str] = None
     availability: Optional[str] = None
     material: Optional[str] = None
-    origin_dates: list[dict[str, str]]
-    origin_place: dict[str, str]
-    provenances: dict[str, list[dict[str, Union[str, list]]]]
-    terms: list[dict[str, str]]
-    languages: dict[str, str]
+    origin_dates: list[dict[str, str]] = field(default_factory=list)
+    origin_place: dict[str, str] = field(default_factory=dict)
+    provenances: dict[str, list[dict[str, Union[str, list]]]] = field(default_factory=dict)
+    terms: list[dict[str, str]] = field(default_factory=list)
+    languages: dict[str, str] = field(default_factory=dict)
     commentary: Optional[str] = None
     edition_language: Optional[str] = None
-    edition_foreign_languages: dict[str, int]
-    reprint_from: list[str]
-    reprint_in: list[str]
-
-    def __init__(self) -> None:
-        self.idno = {}
-        self.origin_dates = []
-        self.origin_place = {}
-        self.provenances = {}
-        self.terms = []
-        self.languages = {}
-        self.edition_foreign_languages = {}
-        self.reprint_from = []
-        self.reprint_in = []
+    edition_foreign_languages: dict[str, int] = field(default_factory=dict)
+    reprint_from: list[str] = field(default_factory=list)
+    reprint_in: list[str] = field(default_factory=list)
 
     @classmethod
     def create(
@@ -56,33 +47,24 @@ class EpiDoc:
         reprint_from: Optional[list[str]] = None,
         reprint_in: Optional[list[str]] = None,
     ) -> Self:
-        h = cls()
-        h.title = title
-        h.idno = idno
-        h.material = material
-        if authority is not None:
-            h.authority = authority
-        if availability is not None:
-            h.availability = availability
-        if origin_dates is not None:
-            h.origin_dates = origin_dates
-        if origin_place is not None:
-            h.origin_place = origin_place
-        if provenances is not None:
-            h.provenances = provenances
-        if terms is not None:
-            h.terms = terms
-        if languages is not None:
-            h.languages = languages
-        h.commentary = commentary
-        h.edition_language = edition_language
-        if edition_foreign_languages is not None:
-            h.edition_foreign_languages = edition_foreign_languages
-        if reprint_from is not None:
-            h.reprint_from = reprint_from
-        if reprint_in is not None:
-            h.reprint_in = reprint_in
-        return h
+        """Kept for backwards compatibility: unlike the constructor, it accepts None for collection fields."""
+        return cls(
+            title=title,
+            idno=idno,
+            authority=authority,
+            availability=availability,
+            material=material,
+            origin_dates=origin_dates if origin_dates is not None else [],
+            origin_place=origin_place if origin_place is not None else {},
+            provenances=provenances if provenances is not None else {},
+            terms=terms if terms is not None else [],
+            languages=languages if languages is not None else {},
+            commentary=commentary,
+            edition_language=edition_language,
+            edition_foreign_languages=edition_foreign_languages if edition_foreign_languages is not None else {},
+            reprint_from=reprint_from if reprint_from is not None else [],
+            reprint_in=reprint_in if reprint_in is not None else [],
+        )
 
     def __repr__(self) -> str:
         return f'<EpiDoc "{self.title}">'
