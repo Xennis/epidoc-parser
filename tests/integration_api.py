@@ -43,11 +43,14 @@ class TestIntegration(unittest.TestCase):
     def test_dclp(self):
         self.load_all(os.path.join(TESTDATA_DIR, "DCLP"))
 
-    def test_ddb(self):
-        self.load_all(os.path.join(TESTDATA_DIR, "DDB_EpiDoc_XML"))
+    def test_ddbdp(self):
+        self.load_all(os.path.join(TESTDATA_DIR, "DDbDP"))
 
     def test_hgv_meta(self):
         self.load_all(os.path.join(TESTDATA_DIR, "HGV_meta_EpiDoc"))
 
-    def test_hgv_trans(self):
-        self.load_all(os.path.join(TESTDATA_DIR, "HGV_trans_EpiDoc"))
+    def test_historical(self):
+        self.load_all(os.path.join(TESTDATA_DIR, "Historical"))
+
+    def test_translations(self):
+        self.load_all(os.path.join(TESTDATA_DIR, "Translations"))
