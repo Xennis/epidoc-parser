@@ -1,7 +1,5 @@
 # EpiDoc Parser
 
-[![Python](https://github.com/Xennis/epidoc-parser/actions/workflows/python.yml/badge.svg?branch=main&event=push)](https://github.com/Xennis/epidoc-parser/actions/workflows/python.yml?query=event%3Apush+branch%3Amain)
-
 Python parser for EpiDoc (epigraphic documents in TEI XML).
 
 For example [idp.data-sheet](https://github.com/Xennis/idp.data-search) uses the parser to generate a single CSV sheet of the [Papyri.info Integrating Digital Papyrology data](https://github.com/papyri/idp.data).
