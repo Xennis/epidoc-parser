@@ -58,7 +58,7 @@ class _History:
 
             for key, value in place.items():
                 if key == "ref":
-                    elem_res["ref"] = [_normalize(value) for value in value.split(" ")]
+                    elem_res["ref"] = [_normalize(value) for value in value.split()]
                     continue
 
                 elem_res[key] = value

@@ -416,6 +416,24 @@ class TestHistory(unittest.TestCase):
                 actual_provenances = _History.provenances(elem)
                 self.assertEqual(want_provenances, actual_provenances, msg="provenances")
 
+    def test_provenance_ref_is_split_on_any_whitespace(self):
+        tests = [
+            ("single", "https://example.org/1", ["https://example.org/1"]),
+            ("space", "https://example.org/1 https://example.org/2", ["https://example.org/1", "https://example.org/2"]),
+            ("spaces", " https://example.org/1   https://example.org/2 ", ["https://example.org/1", "https://example.org/2"]),
+            (
+                "newline and tab",
+                "https://example.org/1\n\thttps://example.org/2",
+                ["https://example.org/1", "https://example.org/2"],
+            ),
+            ("empty", "", []),
+        ]
+        for name, ref, want in tests:
+            with self.subTest(name):
+                xml = f'<history><provenance type="found"><placeName ref="{ref}">Rome</placeName></provenance></history>'
+                elem = BeautifulSoup(xml, features="lxml").history
+                self.assertEqual({"found": [{"text": "Rome", "ref": want}]}, _History.provenances(elem))
+
 
 class TestProfileDesc(unittest.TestCase):
     def test_all(self):
