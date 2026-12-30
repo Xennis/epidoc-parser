@@ -532,3 +532,10 @@ class TestProfileDesc(unittest.TestCase):
                 self.assertEqual(want_terms, actual_terms, msg="terms")
                 actual_langs = _ProfileDesc.lang_usage(elem)
                 self.assertEqual(want_langs, actual_langs, msg="langs")
+
+    def test_language_without_ident_is_skipped(self):
+        xml = """<profileDesc><langUsage>
+            <language>Greek</language><language ident="">German</language><language ident="la">Latin</language>
+        </langUsage></profileDesc>"""
+        elem = BeautifulSoup(xml, features="lxml").profiledesc
+        self.assertEqual({"la": "Latin"}, _ProfileDesc.lang_usage(elem))

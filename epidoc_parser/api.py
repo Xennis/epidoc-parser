@@ -87,6 +87,8 @@ def loads(s: str) -> EpiDoc:
     publication_stmt = _must_find_sub_tag(filedesc, "publicationstmt")
     for idno in publication_stmt.find_all("idno"):
         typ = _normalize(idno.attrs.get("type"))
+        if not typ:
+            continue
         value = _normalize(idno.getText())
         if not value:
             continue
