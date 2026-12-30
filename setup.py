@@ -29,5 +29,5 @@ setuptools.setup(
     package_data={"epidoc_parser": ["py.typed"]},
     python_requires=">=3.12",
     url="https://github.com/Xennis/epidoc-parser",
-    version="0.0.1",
+    version="0.2.0",
 )

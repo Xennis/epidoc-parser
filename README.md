@@ -13,6 +13,11 @@ Install the package
 pip install git+https://github.com/Xennis/epidoc-parser
 ```
 
+Or install a specific version, see the [releases](https://github.com/Xennis/epidoc-parser/releases) for the available versions and their changes
+```shell
+pip install git+https://github.com/Xennis/epidoc-parser@v0.2.0
+```
+
 ### Load a document
 
 Load a document from a file
