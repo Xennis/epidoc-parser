@@ -97,6 +97,8 @@ class _ProfileDesc:
             return result
         for elem in lang_usage.find_all("language"):
             ident = _normalize(elem.attrs.get("ident"))
+            if not ident:
+                continue
             text = _normalized_get_text(elem)
             if text is not None:
                 result[ident] = text

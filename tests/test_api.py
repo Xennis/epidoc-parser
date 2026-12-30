@@ -357,6 +357,13 @@ class TestLoads(unittest.TestCase):
         self.assertEqual(second.origin_dates, [])
         self.assertEqual(second.languages, {})
 
+    def test_idno_without_type_is_skipped(self):
+        doc = loads("""<TEI><teiHeader><fileDesc>
+            <titleStmt><title>Test</title></titleStmt>
+            <publicationStmt><idno>1</idno><idno type="">2</idno><idno type="TM">3</idno></publicationStmt>
+        </fileDesc></teiHeader><text><body/></text></TEI>""")
+        self.assertEqual({"tm": "3"}, doc.idno)
+
     def test_one(self):
         filename = os.path.join(TESTDATA_DIR, "full", "hgv", "74005.xml")
         want = EpiDoc.create(
